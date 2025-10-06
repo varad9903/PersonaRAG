@@ -1,7 +1,7 @@
 import re
 import json
 
-INPUT_FILE = "WhatsApp Chat with Go goa gone.txt"
+INPUT_FILE = "EXPORTED_CHATS.txt"
 OUTPUT_FILE = "whatsapp_chunks.json"
 CHUNK_SIZE = 5
 
@@ -70,4 +70,5 @@ def main():
         json.dump(user_chunks, f, indent=2, ensure_ascii=False)
 
 if __name__ == "__main__":
+
     main()
