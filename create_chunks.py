@@ -3,7 +3,7 @@ import json
 
 INPUT_FILE = "EXPORTED_CHATS.txt"
 OUTPUT_FILE = "whatsapp_chunks.json"
-CHUNK_SIZE = 5
+CHUNK_SIZE = 1
 
 message_pattern = re.compile(
     r"^(\d{1,2}/\d{1,2}/\d{2,4}), (\d{1,2}:\d{2}) - (.*?): (.*)$"
@@ -72,3 +72,4 @@ def main():
 if __name__ == "__main__":
 
     main()
+
