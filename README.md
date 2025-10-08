@@ -1,2 +1,20 @@
 # PersonaRAG
 A goofy idea a friend of mine suggested, seemed cool to me so here it is!
+*Details to be added later
+
+### File explaination:
+
+**_create_chunks.py_** :
+
+Imports the chat.txt file which has been exported from Whatsapp. This creates a single .json file for each user (tag) used in the group chats, with their respective messages. The chunks currently defined is k=1, to make each message as a single chunk.
+
+test.py can be runned in two parts:  
+
+ **_python test.py -- build_** : 
+  
+  This imports this .json file and makes the vector embeddings for them. A seperate vector embedding for seperate user, to get the retrieval from personalized 
+databases while online phase. 
+
+ **_python test.py -- interactive_** : 
+  
+  This starts the querying part, the usage and all is understandable from the guidelines that will come in the terminal.
