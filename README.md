@@ -1,5 +1,5 @@
 # PersonaRAG
-A goofy idea a friend of mine suggested, seemed cool to me so here it is!
+A goofy idea brought into real life by few !
 *Details to be added later
 
 ### File explaination:
@@ -18,3 +18,9 @@ databases while online phase.
  **_python test.py -- interactive_** : 
   
   This starts the querying part, the usage and all is understandable from the guidelines that will come in the terminal.
+  
+  
+# Ongoing Work:
+  1. _VARIABLE CHUNK SIZE ---> Hypothesis : To make all the consecutive messages of an user a single chunk for better context capture_
+  2. _SHIFTING FROM LOCAL MODEL to OpenAI ---> Hypothesis : To build a comparison environment between ( PersonaRAG + strong huge LLM models) and (PersonaRAGA + fine tuned small LLM )_
+  3. _FINE TUNE ---> Figuring out a way to automate the fine-tune process **without** manually labelling the exported chats and converting it to a QnA data_
