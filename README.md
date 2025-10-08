@@ -2,6 +2,7 @@
 A goofy idea brought into real life by few OnePiece lovers!
 
 ### File explaination
+-----
 
 ### Implementation:
 The codebase has multiple supporting files explained in the above section. To run the code, make sure llama3 has been setup as a LOCAL LLM.
