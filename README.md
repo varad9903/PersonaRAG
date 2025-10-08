@@ -28,3 +28,10 @@ They are focused towards increasing the accuracy / impersonating capabilites of 
   1. _VARIABLE CHUNK SIZE ---> Hypothesis : To make all the consecutive messages of an user a single chunk for better context capture_
   2. _SHIFTING FROM LOCAL MODEL to OpenAI ---> Hypothesis : To build a comparison environment between ( PersonaRAG + strong huge LLM models) and (PersonaRAGA + fine tuned small LLM )_
   3. _FINE TUNE ---> Figuring out a way to automate the fine-tune process **without** manually labelling the exported chats and converting it to a QnA data_
+
+
+# dependencies : 
+
+ 1. pip install faiss-cpu
+ 2. pip install tqdm
+ 3. pip install -U sentence-transformers
