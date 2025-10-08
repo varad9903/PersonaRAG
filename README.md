@@ -1,6 +1,5 @@
 # PersonaRAG
-A goofy idea brought into real life by few !
-*Details to be added later
+A goofy idea brought into real life by few OnePiece lovers!
 
 ### File explaination:
 
