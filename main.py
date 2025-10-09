@@ -1,12 +1,11 @@
-# main.py
 import argparse
 from config import INPUT_FILE, OUTPUT_FILE, CHUNKS_PATH, INDEX_DIR
 from data_processor import process_chat_file
 from vector_store import build_indexes
 from rag_core import generate_reply
 
-def interactive_loop():
-    print("Starting interactive session...")
+def interactive_loop(llm_provider: str):
+    print(f"Starting interactive session with provider: {llm_provider.upper()}...")
     while True:
         user = input("\nEnter user tag (or 'list' to see available): ").strip()
         if user.lower() == "exit":
@@ -21,7 +20,7 @@ def interactive_loop():
             continue
         
         try:
-            reply = generate_reply(user, msg)
+            reply = generate_reply(user, msg, llm_provider)
             print("\n--- Generated reply ---")
             print(reply)
         except Exception as e:
@@ -29,6 +28,7 @@ def interactive_loop():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="PersonaRAG: A chat impersonation tool.")
+    parser.add_argument("--llm", type=str, default="ollama", choices=["ollama", "openai"], help="Specify the LLM provider to use.")
     parser.add_argument("--process", action="store_true", help="Process the raw chat file into chunks.")
     parser.add_argument("--build", action="store_true", help="Build FAISS indexes from the chunks file.")
     parser.add_argument("--interactive", action="store_true", help="Run the interactive chat session.")
@@ -42,7 +42,7 @@ if __name__ == "__main__":
         build_indexes(CHUNKS_PATH, rebuild=args.rebuild)
         
     if args.interactive:
-        interactive_loop()
+        interactive_loop(llm_provider=args.llm)
 
-    if not any(vars(args).values()):
+    if not any([args.process, args.build, args.interactive]):
         parser.print_help()

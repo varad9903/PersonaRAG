@@ -1,4 +1,3 @@
-# data_processor.py
 import re
 import json
 from config import MAX_CHUNK_SIZE
@@ -57,7 +56,6 @@ def create_user_chunks(messages):
     return user_chunks
 
 def process_chat_file(input_path, output_path):
-    """Main function to run the data processing pipeline."""
     print(f"Starting to process chat file: {input_path}")
     messages = parse_whatsapp_chat(input_path)
     if messages is not None:
